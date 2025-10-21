@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<title>Трансфер Ярославль</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+        <style>
+        	*{
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+*,*:before,*:after{
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+:focus,:active{outline: none;}
+a:focus,a:active{outline: none;}
+
+nav,footer,header,aside{display: block;}
+
+html,body{
+    height: 100%;
+    width: 100%;
+    font-size: 100%;
+    line-height: 1;
+    font-size: 14px;
+    -ms-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+input,button,textarea{font-family:inherit;}
+
+input::-ms-clear{display: none;}
+button{cursor: pointer;}
+button::-moz-focus-inner {padding:0;border:0;}
+a, a:visited{text-decoration: none;}
+a:hover{text-decoration: none;}
+ul li{list-style: none;}
+img{vertical-align: top;}
+
+h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight: 400;}
+body {
+    font-family: verdana, sans-serif; 
+}
+
+.wrapper {
+    display: flex;
+    min-height: 100px;
+    overflow: hidden;
+    flex-direction: column;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.fon {
+    background-image:linear-gradient(rgba(255, 255, 255, 0.473), rgba(255, 255, 255, 0.918)), url('https://wallpaper.forfun.com/fetch/53/5313f809dc4bb3e1595f30e8d2e48b50.jpeg?w=2500');
+    background-size: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.fon1 {
+    background:radial-gradient(ellipse at center, rgba(255,255,255,1) 0%,rgba(204, 204, 233,1) 25%,rgba(182, 182, 194,1) 30%,rgba(200, 184, 243,0.8) 100%);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0px auto;
+    padding: 0;
+}
+
+@media (max-width:1200px){
+    .container{
+        max-width: 970px;
+    }
+}
+
+@media (max-width:992px){
+    .container{
+        max-width: 750px;
+    }
+}
+
+@media (max-width:767px){
+    .container{
+        max-width: none;
+    }
+}
+
+.header {
+    background-color: #101011;
+    position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+
+}
+
+.header__row {
+    display: flex;
+    justify-content: space-between;
+    height: 80px;
+    align-items: center;
+    margin: 0px 0px 0px 30px;   
+}
+
+
+.menu {
+        display: flex;
+        gap: 100px;
+}
+
+.menu__item {
+        color: #000000;
+        text-decoration: none;
+        padding-right: 30px;
+        
+}
+
+    .popup {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        top: 0;
+        left: 0;
+        opacity: 0;
+        visibility: hidden;
+        overflow-y: auto;
+        overflow-x: hidden;
+        transition: all 0.8s ease 0s;
+    }
+    .popup:target {
+        opacity: 1;
+        visibility: visible;
+    }
+    .popup:target .popup__content{
+        transform: translate(0px, 0px);
+        opacity: 1;
+    }
+
+    .popup__area {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+    }
+    
+    .popup__body {
+        min-height: 100%;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 10px;
+        
+    }
+    .popup__content {
+        background-color: #fff;
+        color: #000;
+        max-width: 2000px;
+        padding: 30px 15px;
+        position: relative;
+        transition: all 0.8s ease 0s;
+        opacity: 0;
+        transform: translate(0px, -100%);
+        border-radius: 5%;
+
+    }
+    .popup__close {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        font-size: 20px;
+        color: #000;
+        text-decoration: none;
+    }
+    .popup__title {
+        font-size: 20px;
+        margin: 0px 0px 1em 0px;
+        font-size: 35px;
+        text-align: center
+    }
+    .popup__text {
+        text-align: left;
+        font-size: 15px;
+        line-height: 25px;
+    }
+
+    .popup__text span{
+        font-weight: 700;
+    }
+
+    .title {
+        font-size: 35px;
+        padding: 100px 30px 50px 30px;
+        text-align: center;
+        text-shadow: 5px 5px 6px #302626;
+        width: 100%;
+        color: #585454ff;
+    }
+
+    .text {
+        font-size: 20px;
+        padding: 0px 20px 20px 20px;
+        text-align: justify;
+        text-indent: 50px;
+    }
+
+    .title1 {
+        font-size: 35px;
+        padding: 30px;
+        text-align: center;
+        font-weight: 700;
+    }
+
+    .three-block {
+    margin: 0px 0px 0px 0px;
+    
+}
+
+.three-block__row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    margin: 0px 15px;
+    flex-wrap: wrap;
+}
+
+.three-block__column {
+    flex: 0 1 50%;
+    padding: 0px 10px 30px 10px ;
+}
+
+@media (max-width:767px){
+    .three-block__column {
+        flex: 0 1 100%;
+    }
+}
+
+.three-block__item {
+    background:linear-gradient(to left, #dae2eb, #5b7a9c); 
+    padding: 15px 15px 0px 15px;
+    border-radius: 5%;
+    box-shadow: 0px 5px 5px rgb(22, 24, 22);
+}
+
+.three-block__title {
+    padding: 0px 15px 15px 15px;
+    font-size: 25px;
+    text-align: center;
+    font-style: oblique;
+    max-width: 100%;
+   
+}
+
+.three-block__list li {
+    font-size: 20px;
+    line-height: 30px;
+    max-width: 100%;
+    color: #fff;
+}
+
+.three-block__list li::before{
+    content: "";
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #eca1e0;
+    display: inline-block;
+    margin: 0px 10px 0px 10px;
+
+}
+
+.three-block__image{
+    text-align: center;
+}
+
+.three-block__image img {
+    max-width: 70%;
+    margin: 20px 0px;
+    border: 2px solid #302626;
+    border-radius: 5%;
+    box-shadow: 0px 5px 5px rgb(22, 24, 22);
+}
+
+
+.page {
+    flex: 1 1 auto;
+    padding: 0px;
+}
+
+.list {
+    font-size: 20px;
+    line-height: 30px;
+    max-width: 100%;
+    padding: 0px 20px 10px 20px;
+    text-indent: 20px;
+}
+.list span {
+    font-weight: 700;
+}
+
+.list li::before{
+    content: "";
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #696974;
+    display: inline-block;
+    margin: 0px 10px 0px 0px;
+
+}
+
+.image {
+text-align: left;
+padding: 0px 20px 0px 20px;
+}
+
+.image1 {
+text-align: right;
+padding: 0px 20px 0px 20px;
+}
+
+.image img {
+    max-width: 60%;
+    margin: 15px;
+    border: 5px solid #302626;
+    border-radius: 5%;
+    box-shadow: 0px 5px 5px rgb(22, 24, 22);
+}
+
+.image1 img {
+    max-width: 60%;
+    margin: 15px;
+    border: 5px solid #302626;
+    border-radius: 5%;
+    box-shadow: 0px 5px 5px rgb(22, 24, 22);
+}
+
+.footer {
+    
+    
+        border-top: 2px solid #000000;
+        max-width: 100%;
+ }
+ .footer__text {
+font-size: 15px;
+text-align: left;
+line-height: 20px;
+padding: 20px 0px 15px 20px;
+ }
+        </style>
+	</head>
+	<body>
+		<div class="wrapper">
+			<header class="header">
+				<div class="container">
+					<div class="header__row">
+						<div>
+							<a href="#"><img src="https://img01.kupiprodai.ru/062019/1559753976481.png" alt="Image" height="40" width="40"></a>
+						</div>
+						<div class="header__menu menu">
+							<div class="menu__icon icon-menu">
+							</div>
+							<nav class="menu">
+								<a class="menu__item" href="#popup"><img src="https://img.icons8.com/m_outlined/512w/FFFFFF/phone.png" alt="Image" height="40" width="40"></a>
+							</nav>
+						</div>
+					</div>
+					<div id="popup" class="popup">
+						<a href="#header" class="popup__area"></a>
+						<div class="popup__body">
+							<div class="popup__content">
+								<a href="#header" class="popup__close">X</a>
+								<div class= "popup__title">Контакты</div>
+								<div class= "popup__text">
+									<p><img src="https://e7.pngegg.com/pngimages/563/359/png-clipart-mobile-phones-computer-icons-telephone-phone-icon-text-phone-icon-thumbnail.png" alt="Image" height="17" width="17"> <span>Телефон:</span> +7(909)-279-82-84</p>
+                <p><img src="https://cdn-icons-png.flaticon.com/512/10805/10805041.png" alt="Image" height="17" width="17"> <span>Почта:</span> darya.gorina.2016@mail.ru</p> 
+                <p><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/1024px-Telegram_logo.svg.png" alt="Image" height="17" width="17"> <span>Телеграм:</span> @Barni_mishka76</p>
+                <p><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/VK_Compact_Logo_%282021-present%29.svg/2048px-VK_Compact_Logo_%282021-present%29.svg.png" alt="Image" height="17" width="17"> <span>Вконтакте:</span> ID637537671</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</header>
+			<div class="fon">
+				<div class="container">
+					<div class="title">
+						<div>
+							<h2>ТРАНСФЕР ИЗ ЯРОСЛАВЛЯ В АЭРОПОРТЫ, НА ВОКЗАЛЫ, А ТАКЖЕ В КРУПНЫЕ ГОРОДА</h2>
+						</div>
+					</div>
+				</div>
+				<div class="container">
+					<div class="text">
+						<div>
+							<p>К услугам клиентов предоставляются комфортные пассажирские перевозки по Ярославской области, крупным городам, до вокзалов и аэропортов, а также по новым территориям России.</p>
+							<p>Автомобиль оснащен современным навигационным оборудованием, водитель имеет стаж не только вождения, но и работы в сфере трансфера.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="fon1">
+				<div class="container">
+					<div class="title1">
+						<div>
+							<h2>Трансферы</h2>
+						</div>
+					</div>
+				</div>
+				<main class="page">
+					<div class="container">
+						<div class="three-block">
+							<div class="three-block__row">
+								<div class="three-block__column">
+									<div class="three-block__item">
+										<div class="three-block__title">Ярославская область</div>
+										<ul class="three-block__list">
+											<li>Ростов Великий</li>
+											<li>Рыбинск</li>
+			                                <li>Переславль-Залесский </li>
+			                                <li>Тутаев</li>
+			                                <li>Углич</li>
+			                                <li>Мышкин</li>
+										</ul>
+										<div class="three-block__image">
+											<img src="https://cdn2.tu-tu.ru/image/pagetree_node_data/1/1aecad9ecd9b520258147df39a24232d/" alt="">
+										</div>
+									</div>
+								</div>
+								<div class="three-block__column">
+									<div class="three-block__item">
+										<div class="three-block__title">Крупные города</div>
+										<ul class="three-block__list">
+											<li>Москва</li>
+			                                <li>Ростов-на-Дону</li>
+			                                <li>Тверь</li>
+			                                <li>Казань</li>
+			                                <li>Нижний Новгород</li>
+			                                <li>Санкт-Петербург</li>
+										</ul>
+										<div class="three-block__image">
+											<img src="https://media-1.gorbilet.com/a1/0a/15/shutterstock_1339239470_L197RfK.jpg" alt="">
+			                            </div>
+			                        </div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</main>
+				<main class="page">
+					<div class="container">
+						<div class="three-block">
+							<div class="three-block__row">
+								<div class="three-block__column">
+									<div class="three-block__item">
+										<div class="three-block__title">Ж/д вокзалы</div>
+										<ul class="three-block__list">
+											<li>Ярославский</li>
+											<li>Казанский</li>
+			                                <li>Курский</li>
+			                                <li>Рижский</li>
+			                                <li>Павелецкий</li>
+			                                <li>Белорусский</li>
+										</ul>
+										<div class="three-block__image">
+											<img src="https://na-poezde.ru/wp-content/uploads/2019/04/Paveletskij.jpg" alt="">
+										</div>
+									</div>
+								</div>
+								<div class="three-block__column">
+									<div class="three-block__item">
+										<div class="three-block__title">Аэропорты</div>
+										<ul class="three-block__list">
+											<li>Шереметьево</li>
+			                                <li>Домодедово</li>
+			                                <li>Внуково</li>
+			                                <li>Жуковский</li>
+			                                <li>Остафьево</li>
+			                                <li>Чкаловский</li>
+										</ul>
+										<div class="three-block__image">
+											<img src="https://avatars.dzeninfra.ru/get-zen_doc/3737694/pub_5f7f892a0ed9ec1e0a88963f_5f7ff943d39fce58eee09fc1/scale_1200" alt="">
+			                            </div>
+			                        </div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</main>
+				<div class="container">
+					<div class="title1">
+						<div>
+							<h2>Разнообразие предлагаемых услуг</h2>
+						</div>
+					</div>
+				</div>
+				<div class="container">
+					<div class="text">Помимо трансферов и такси к услугам клиентов предоставляются:</div>
+					<ul class="list">
+						<li><span>Зоо такси:</span> заботливый транспорт для ваших питомцев.</li>
+						<li><span>Доставка:</span> быстрая доставка мелких посылок, запчастей и документов.</li>
+						<li><span>Переезды:</span> комфортные переезды между городами.</li>
+						<li><span>Мероприятия:</span> такси на свадьбы, юбилеи, корпоративы.</li>
+					</ul>
+					<div class="image">
+						<img src="https://cdn.lifehacker.ru/wp-content/uploads/2023/12/Obrezat-foto_1703318991-1024x512.png" alt="">
+					</div>
+					<div class="image1">
+						<img src="https://i.pinimg.com/originals/9b/17/0a/9b170a94bc61f95f87eb0afa4905616f.jpg" alt="">
+					</div>
+				</div>
+				<div class="container">
+					<div class="title1">
+						<div>
+							<h2>Автомобиль для трансфера</h2>
+						</div>
+					</div>
+				</div>
+				<div class="container">
+					<div class="text">К услугам клиентов предоставляется современный автомобиль OMODA S5 класса КОМФОРТ+. Возможен заказ детского тарифа. Автомобиль оснащен:</div>
+					<ul class="list">
+						<li>мягким салоном;</li>
+						<li>детским креслом;</li>
+						<li>системой кондиционирования;</li>
+						<li>аудиотехникой;</li>
+						<li>современными системами безопасности.</li>
+					</ul>
+					<div class="image">
+						<img src="https://avatars.mds.yandex.net/get-autoru-vos/2161372/657f50a0b51a07e7d38e4c77c1ee5acc/456x342" alt="">
+					</div>
+					<div class="image1">
+						<img src="https://iat.ru/uploads/source/articles/obzor-omoda-s5-2.jpg" alt="">
+					</div>
+				</div>
+				<footer class="footer">
+					<div class="footer__text">
+						Телефон: +7(909)-279-82-84</br>
+                		Email: darya.gorina.2016@mal.ru
+					</div>
+				</footer>
+			</div>
+		</div>
+	</body>
+</html>
